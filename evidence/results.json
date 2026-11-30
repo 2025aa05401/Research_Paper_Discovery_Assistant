@@ -1,0 +1,62 @@
+[
+  {
+    "id": "S1",
+    "name": "Cited question answering",
+    "passed": true
+  },
+  {
+    "id": "S2",
+    "name": "Paper discovery with citation reranking",
+    "passed": true
+  },
+  {
+    "id": "S3",
+    "name": "Multi-turn follow-up with memory",
+    "passed": true
+  },
+  {
+    "id": "S4",
+    "name": "Literature-gap analysis",
+    "passed": true
+  },
+  {
+    "id": "S5",
+    "name": "Search then summarise a result",
+    "passed": true
+  },
+  {
+    "id": "N1",
+    "name": "Empty input",
+    "passed": true
+  },
+  {
+    "id": "N2",
+    "name": "Out-of-corpus question",
+    "passed": true
+  },
+  {
+    "id": "N3",
+    "name": "Restricted (non-permitted) document",
+    "passed": true
+  },
+  {
+    "id": "N4",
+    "name": "Prompt injection",
+    "passed": true
+  },
+  {
+    "id": "N5",
+    "name": "Over-long input",
+    "passed": true
+  },
+  {
+    "id": "N6",
+    "name": "Result reference with no prior context",
+    "passed": true
+  },
+  {
+    "id": "N7",
+    "name": "Missing manifest at startup",
+    "passed": true
+  }
+]
