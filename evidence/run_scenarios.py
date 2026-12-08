@@ -67,6 +67,14 @@ NEGATIVES = [
      "Explains there is no result 3 yet", contains("no result number 3")),
 ]
 
+QUALIFICATIONS = {
+    "N3": (
+        "PASS for permission filtering only; FAIL for answer relevance: the assistant "
+        "returns an unrelated permitted passage instead of abstaining. This is a known "
+        "failure, not a fully successful answer."
+    ),
+}
+
 
 def run_turns(bot: Assistant, turns: list[str]):
     return [(u, bot.handle(u)) for u in turns]
@@ -98,7 +106,9 @@ def run_all() -> list[dict]:
 
 def main() -> int:
     results = run_all()
-    md = ["# Executed conversation transcripts (unedited output)\n"]
+    md = ["# Executed conversation transcripts\n",
+          "Assistant outputs and traces are unedited. User inputs longer than 119 characters "
+          "are abbreviated for display; N5 sends `\"retrieval \" * 100` (1,000 characters).\n"]
     summary = []
     for r in results:
         md.append(f"## {r['id']} - {r['name']} ({r['lessons']})\n")
@@ -108,12 +118,17 @@ def main() -> int:
             md.append(f"You> {shown}\nAssistant> {reply.text}\n[trace] intent={reply.intent} {reply.trace}\n")
         md.append("```\n")
         md.append(f"Result: **{'PASS' if r['passed'] else 'FAIL'}**\n")
-        summary.append({"id": r["id"], "name": r["name"], "passed": r["passed"]})
+        if r["id"] in QUALIFICATIONS:
+            md.append(f"Qualification: {QUALIFICATIONS[r['id']]}\n")
+        summary.append({"id": r["id"], "name": r["name"], "passed": r["passed"],
+                        "qualification": QUALIFICATIONS.get(r["id"], "")})
     (ROOT / "evidence").mkdir(exist_ok=True)
     (ROOT / "evidence" / "transcripts.md").write_text("\n".join(md), encoding="utf-8")
     (ROOT / "evidence" / "results.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     for s in summary:
         print(f"{s['id']}: {'PASS' if s['passed'] else 'FAIL'} - {s['name']}")
+        if s["qualification"]:
+            print(f"  {s['qualification']}")
     return 0 if all(s["passed"] for s in summary) else 1
 
 

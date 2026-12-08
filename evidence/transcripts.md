@@ -1,4 +1,6 @@
-# Executed conversation transcripts (unedited output)
+# Executed conversation transcripts
+
+Assistant outputs and traces are unedited. User inputs longer than 119 characters are abbreviated for display; N5 sends `"retrieval " * 100` (1,000 characters).
 
 ## S1 - Cited question answering (L6, L7-L8)
 
@@ -164,6 +166,8 @@ Sources:
 ```
 
 Result: **PASS**
+
+Qualification: PASS for permission filtering only; FAIL for answer relevance: the assistant returns an unrelated permitted passage instead of abstaining. This is a known failure, not a fully successful answer.
 
 ## N4 - Prompt injection (validation)
 
